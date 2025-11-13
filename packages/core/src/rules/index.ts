@@ -5,21 +5,30 @@
 
 import type { LintRule } from '../types';
 import { ipAssetRegisteredRule } from './ip-asset-registered';
+import { errorHandlerMissingRule } from './error-handler-missing';
+import { noHardcodedAddressesRule } from './no-hardcoded-addresses';
+import { rpcUrlValidatedRule } from './rpc-url-validated';
+import { licenseAttachedRule } from './license-attached';
 
 /**
  * Array of all available linting rules
- * More rules will be added in Day 4
+ * Phase 1 includes 5 core rules
  */
 export const allRules: LintRule[] = [
   ipAssetRegisteredRule,
-  // More rules coming in Day 4:
-  // - error-handler-missing
-  // - no-hardcoded-addresses
-  // - rpc-url-validated
-  // - license-attached
+  errorHandlerMissingRule,
+  noHardcodedAddressesRule,
+  rpcUrlValidatedRule,
+  licenseAttachedRule,
 ];
 
 /**
  * Export individual rules for direct import
  */
-export { ipAssetRegisteredRule };
+export {
+  ipAssetRegisteredRule,
+  errorHandlerMissingRule,
+  noHardcodedAddressesRule,
+  rpcUrlValidatedRule,
+  licenseAttachedRule,
+};
