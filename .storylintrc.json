@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "network": "mainnet",
+  "rpcProvider": "https://mainnet.storyrpc.io",
+  "rules": {
+    "story/ip-asset-registered": "error",
+    "story/error-handler-missing": "error",
+    "story/no-hardcoded-addresses": "error",
+    "story/rpc-url-validated": "error",
+    "story/license-attached": "warning"
+  },
+  "autoFix": false,
+  "exclude": [
+    "node_modules/**",
+    "dist/**",
+    "build/**",
+    "**/*.d.ts"
+  ],
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.js",
+    "**/*.jsx"
+  ]
+}
