@@ -7,8 +7,8 @@
 
 import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
-import { getConfig } from '@storylint/core';
 import chalk from 'chalk';
+import { executeAnalyze } from '../commands/analyze';
 
 const VERSION = '0.1.0';
 
@@ -68,21 +68,18 @@ yargs(hideBin(process.argv))
     async (argv) => {
       try {
         console.log(chalk.blue.bold('StoryLint v' + VERSION));
-        console.log(chalk.gray('Analyzing Story Protocol compliance...\n'));
+        console.log('');
 
-        // Load configuration
-        const config = getConfig(argv.config);
-        console.log(chalk.gray(`Configuration loaded: ${config.rules ? Object.keys(config.rules).length : 0} rules\n`));
+        const exitCode = await executeAnalyze({
+          path: argv.path!,
+          config: argv.config,
+          format: argv.format as 'human' | 'json',
+          failOnError: argv['fail-on-error'],
+          output: argv.output,
+          fix: argv.fix,
+        });
 
-        // This will be implemented in Day 5
-        console.log(chalk.yellow('⚠️  Analyze command implementation coming in Day 5'));
-        console.log(chalk.gray(`Path: ${argv.path}`));
-        console.log(chalk.gray(`Format: ${argv.format}`));
-        console.log(chalk.gray(`Fail on error: ${argv['fail-on-error']}`));
-
-        if (argv.fix) {
-          console.log(chalk.gray('Auto-fix: enabled'));
-        }
+        process.exit(exitCode);
       } catch (error) {
         console.error(chalk.red('Error:'), error instanceof Error ? error.message : String(error));
         process.exit(1);
