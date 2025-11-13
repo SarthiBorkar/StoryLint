@@ -1,0 +1,36 @@
+{
+  "name": "@storylint/cli",
+  "version": "0.1.0",
+  "description": "Command-line interface for StoryLint",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "storylint": "./dist/bin/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/bin/cli.ts",
+    "test": "echo \"Tests coming in Phase 1\""
+  },
+  "dependencies": {
+    "@storylint/core": "^0.1.0",
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "glob": "^10.3.10",
+    "inquirer": "^8.2.6",
+    "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^9.0.7",
+    "@types/node": "^20.10.0",
+    "@types/yargs": "^17.0.32",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  },
+  "keywords": [
+    "story-protocol",
+    "cli",
+    "linter"
+  ],
+  "license": "MIT"
+}
